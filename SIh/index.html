@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+   
+  <!-- PWA Meta Tags -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#27ae60">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="SegreGreen">
+  
+  <!-- iOS Icons -->
+  <link rel="apple-touch-icon" href="/icons/icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/icons/icon-192x192.png">
+  
+  <!-- Microsoft Icons -->
+  <meta name="msapplication-TileImage" content="/icons/icon-144x144.png">
+  <meta name="msapplication-TileColor" content="#27ae60">
+  <title>Transform Your City</title>
+  <style>
+    /* Reset and base */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f6fafe;
+      color: #203945;
+      line-height: 1.5;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    a {
+      text-decoration: none;
+      color: #27ae60;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      background: white;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #27ae60;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .nav-links a {
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.4rem 0.7rem;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+    }
+    .nav-links a:hover {
+      background-color: #e0f2e9;
+    }
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .user-profile img {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #27ae60;
+    }
+    .button-primary {
+      background-color: #27ae60;
+      border: none;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .button-primary:hover {
+      background-color: #219150;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: url('https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1050&q=80') center/cover no-repeat;
+      color: white;
+      padding: 4rem 1rem 2rem;
+      text-align: center;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(32,57,69,0.75);
+      z-index: 0;
+    }
+    .hero-content {
+      position: relative;
+      max-width: 700px;
+      margin: 0 auto;
+      z-index: 1;
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .hero p {
+      font-weight: 400;
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      font-weight: 700;
+    }
+    .stat-item {
+      background: rgba(255,255,255,0.15);
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      min-width: 90px;
+      font-size: 1.2rem;
+      text-align: center;
+    }
+    .stat-item span {
+      display: block;
+      font-weight: 300;
+      font-size: 0.9rem;
+      margin-top: 0.3rem;
+      color: #e0e0e0;
+    }
+
+    /* Section titles */
+    section {
+      background: white;
+      margin: 2rem 0;
+      border-radius: 12px;
+      padding: 2rem 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    section h2 {
+      text-align: center;
+      color: #27ae60;
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+      font-size: 1.8rem;
+    }
+    section p.intro {
+      text-align: center;
+      max-width: 500px;
+      margin: 0 auto 2rem;
+      color: #555;
+      font-size: 1rem;
+    }
+
+    /* Progress Bar */
+    .progress-bar-wrap {
+      background: #eee;
+      border-radius: 50px;
+      height: 20px;
+      width: 90%;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      background-color: #27ae60;
+      width: 0;
+      transition: width 1.2s ease-out;
+    }
+    .progress-text {
+      text-align: center;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      font-size: 1rem;
+      color: #333;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      gap: 1rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #f0faf4;
+      border-radius: 10px;
+      padding: 1.5rem 1rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 0.8rem;
+      font-weight: 700;
+      color: #16632a;
+    }
+    .card p {
+      flex-grow: 1;
+      color: #3c3c3c;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+    .card button {
+      background-color: #27ae60;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      font-weight: 600;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .card button:hover {
+      background-color: #219150;
+    }
+
+    /* Waste Tracking */
+    .tracking-cards {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .tracking-card {
+      background: #e6f0e9;
+      border-radius: 8px;
+      padding: 1rem 1.5rem;
+      flex: 1;
+      text-align: center;
+      font-weight: 600;
+      color: #1e4620;
+      box-shadow: 0 1px 6px rgba(19,96,35,0.15);
+    }
+
+    /* Reporting Section */
+    .reporting-container {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .reporting-box {
+      background: #f9fcf8;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+      flex: 1;
+      min-width: 280px;
+    }
+    .reporting-box h3 {
+      margin-top: 0;
+      color: #2d702d;
+      font-weight: 700;
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+      color: #444;
+    }
+    input[type="text"], input[type="file"], textarea, select {
+      width: 100%;
+      padding: 0.5rem 0.7rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      resize: vertical;
+    }
+    button.submit-btn {
+      background-color: #27ae60;
+      border: none;
+      color: white;
+      padding: 0.6rem 1rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.3s ease;
+    }
+    button.submit-btn:hover {
+      background-color: #219150;
+    }
+    /* Dashboard Section */
+    .dashboard-list {
+      max-width: 700px;
+      margin: 0 auto;
+      list-style: none;
+      padding: 0;
+    }
+    .dashboard-item {
+      background: #f5fcf8;
+      border-radius: 10px;
+      padding: 1rem 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      color: #1f5923;
+    }
+    .dashboard-item .score {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #27ae60;
+    }
+
+    /* Facility Locator */
+    .locator-controls {
+      max-width: 800px;
+      margin: 0 auto 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+    .locator-controls input, .locator-controls select {
+      padding: 0.5rem 0.7rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      min-width: 180px;
+      flex: 1;
+    }
+    .locator-controls button {
+      background-color: #27ae60;
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 0.5rem 1.25rem;
+      border-radius: 6px;
+      cursor: pointer;
+      flex-grow: 0;
+      transition: background-color 0.3s ease;
+    }
+    .locator-controls button:hover {
+      background-color: #219150;
+    }
+    .facility-cards {
+      max-width: 850px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap: 1rem;
+    }
+    .facility-card {
+      background: #f4f9f6;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .facility-card h4 {
+      margin: 0 0 0.3rem;
+      color: #236424;
+      font-weight: 700;
+    }
+    .facility-card p {
+      margin: 0 0 0.6rem;
+      font-size: 0.9rem;
+      color: #2b4a26;
+    }
+    .facility-card button {
+      background-color: #27ae60;
+      border: none;
+      color: white;
+      padding: 0.45rem 1rem;
+      border-radius: 5px;
+      font-weight: 600;
+      align-self: flex-start;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .facility-card button:hover {
+      background-color: #219150;
+    }
+
+    /* Environmental Impact */
+    .env-stats {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      max-width: 900px;
+      margin: 0 auto 2rem;
+    }
+    .env-stat {
+      background: #e6f0e9;
+      padding: 1rem 2rem;
+      border-radius: 10px;
+      flex: 1;
+      min-width: 150px;
+      text-align: center;
+      font-weight: 700;
+      color: #196423;
+      box-shadow: 0 1px 6px rgba(25,100,35,0.2);
+    }
+    .env-stat .number {
+      font-size: 2rem;
+      margin-bottom: 0.3rem;
+    }
+    .env-progress-bars {
+      max-width: 850px;
+      margin: 0 auto 2rem;
+    }
+    .progress-bar-label {
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: #2c5a27;
+    }
+    .env-bar-wrap {
+      height: 22px;
+      background: #ddd;
+      border-radius: 15px;
+      margin-bottom: 1.2rem;
+    }
+    .env-bar {
+      height: 100%;
+      border-radius: 15px;
+      width: 0;
+      transition: width 1.2s ease-out;
+    }
+    .bar-recycled { background-color: #27ae60; }
+    .bar-organic { background-color: #a3d197; }
+    .bar-landfill { background-color: #e67e22; }
+
+    /* Footer */
+    footer {
+      background-color: #203945;
+      color: white;
+      padding: 2rem 1rem;
+      font-size: 0.9rem;
+    }
+    footer .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+    }
+    footer .footer-section {
+      min-width: 150px;
+    }
+    footer h4 {
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #7cbb76;
+    }
+    footer ul {
+      list-style: none;
+      padding: 0;
+    }
+    footer ul li {
+      margin-bottom: 0.6rem;
+    }
+    footer ul li a {
+      color: #a7c9ab;
+      transition: color 0.3s ease;
+    }
+    footer ul li a:hover {
+      color: white;
+    }
+
+    @media (max-width:600px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .stats {
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+      .tracking-cards {
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+      .reporting-container {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="container">
+  <div class="logo">
+    <svg width="28" height="28" fill="#27ae60" viewBox="0 0 24 24" aria-hidden="true" style="margin-right:6px;">
+      <path d="M12 2L2 7v13h20V7L12 2zM12 4.984L18.36 8 12 11.016 5.64 8 12 4.984zM4 19H20v-7.947l-8 4.054-8-4.054V19z"></path>
+    </svg>
+    SegreGreen
+  </div>
+  <nav class="nav-links" aria-label="Primary Navigation">
+    <a href="#">Dashboard</a>
+    <a href="#">Training</a>
+    <a href="#">Reporting</a>
+    <a href="#">Locator</a>
+  </nav>
+  <div class="user-profile" aria-label="User Profile">
+    <img src="https://i.pravatar.cc/40" alt="User Profile Picture" />
+    <span>SegreGreen</span>
+  </div>
+</header>
+
+<section class="hero" aria-label="Introduction">
+  <div class="hero-content">
+    <h1>Transform Your City <br />One Citizen at a Time</h1>
+    <p>Join thousands of citizens contributing to a cleaner, greener, and healthier planet.</p>
+    <div class="stats" role="list" aria-label="Site statistics">
+      <div class="stat-item" role="listitem">
+        50K+ <span>Households</span>
+      </div>
+      <div class="stat-item" role="listitem">
+        1.2M <span>Waste Items Tracked</span>
+      </div>
+      <div class="stat-item" role="listitem">
+        15K <span>Citizens Engaged</span>
+      </div>
+      <div class="stat-item" role="listitem">
+        200+ <span>Green Champions</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mandatory Citizen Training Section -->
+<section aria-labelledby="training-title">
+  <h2 id="training-title">Mandatory Citizen Training</h2>
+  <p class="intro">Complete your required training progress to support sustainable practices.</p>
+  <div class="progress-text">85% Complete</div>
+  <div class="progress-bar-wrap" aria-label="Training progress">
+    <div class="progress-bar" id="trainingProgressBar" style="width:85%;"></div>
+  </div>
+  <div class="cards-grid" aria-label="Training courses">
+    <article class="card">
+      <h3>Recycling Basics</h3>
+      <p>Learn the fundamentals of recycling and proper waste segregation.</p>
+      <button type="button" aria-label="Start Recycling Basics course">Start Course</button>
+    </article>
+    <article class="card">
+      <h3>Composting 101</h3>
+      <p>Understand how to compost organic waste effectively at home.</p>
+      <button type="button" aria-label="Start Composting 101 course">Start Course</button>
+    </article>
+    <article class="card">
+      <h3>Eco Awareness</h3>
+      <p>Recognize your role in protecting the environment and community.</p>
+      <button type="button" aria-label="Start Eco Awareness course">Start Course</button>
+    </article>
+  </div>
+</section>
+
+<!-- Daily Waste Tracking Section -->
+<section aria-labelledby="waste-tracking-title">
+  <h2 id="waste-tracking-title">Daily Waste Tracking</h2>
+  <p class="intro">Track your daily waste generated and contributed toward recycling efforts.</p>
+  <div class="tracking-cards" role="list">
+    <div class="tracking-card" role="listitem" tabindex="0">
+      <h3>Recycled</h3>
+      <p>12.4 kg</p>
+    </div>
+    <div class="tracking-card" role="listitem" tabindex="0">
+      <h3>Organic</h3>
+      <p>8.1 kg</p>
+    </div>
+    <div class="tracking-card" role="listitem" tabindex="0">
+      <h3>Landfill</h3>
+      <p>0.7 kg</p>
+    </div>
+  </div>
+</section>
+
+<!-- Photo-Based Reporting Section -->
+<section aria-labelledby="reporting-title">
+  <h2 id="reporting-title">Photo-Based Reporting</h2>
+  <p class="intro">Submit photos of waste or environmental issues directly from your device.</p>
+  <div class="reporting-container">
+    <div class="reporting-box" aria-label="Report a Waste Item">
+      <h3>Report Waste Item</h3>
+      <form id="reportWasteForm">
+        <div class="form-group">
+          <label for="wastePhoto">Upload Photo</label>
+          <input type="file" id="wastePhoto" name="wastePhoto" accept="image/*" required />
+        </div>
+        <div class="form-group">
+          <label for="wasteDescription">Description</label>
+          <textarea id="wasteDescription" rows="3" placeholder="Description of the issue..." required></textarea>
+        </div>
+        <button class="submit-btn" type="submit">Submit Report</button>
+      </form>
+    </div>
+    <div class="reporting-box" aria-label="Recent Reports">
+      <h3>Recent Reports</h3>
+      <ul id="reportsList" aria-live="polite" style="padding-left: 1rem;">
+        <li>Park litter cleaned - 2 days ago</li>
+        <li>Illegal dumping spotted - 1 week ago</li>
+        <li>Recycling bin overflowing - 3 days ago</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Green Champions Dashboard Section -->
+<section aria-labelledby="champions-title">
+  <h2 id="champions-title">Green Champions Dashboard</h2>
+  <p class="intro">Top contributors helping make the city greener.</p>
+  <ul class="dashboard-list" aria-live="polite">
+    <li class="dashboard-item">
+      <span>Emily R.</span> <span class="score">2500 pts</span>
+    </li>
+    <li class="dashboard-item">
+      <span>Luis M.</span> <span class="score">2150 pts</span>
+    </li>
+    <li class="dashboard-item">
+      <span>Aisha K.</span> <span class="score">2050 pts</span>
+    </li>
+    <li class="dashboard-item">
+      <span>Mark T.</span> <span class="score">1900 pts</span>
+    </li>
+    <li class="dashboard-item">
+      <span>Olivia Y.</span> <span class="score">1750 pts</span>
+    </li>
+  </ul>
+</section>
+
+<!-- Facility Locator Section -->
+<section aria-labelledby="locator-title">
+  <h2 id="locator-title">Facility Locator</h2>
+  <p class="intro">Find nearby waste recycling and composting facilities.</p>
+  <div class="locator-controls" role="search" aria-label="Facility search">
+    <input type="text" id="searchFacility" placeholder="Search by city or facility name" aria-label="Search facilities"/>
+    <select id="filterType" aria-label="Filter by facility type">
+      <option value="">All Types</option>
+      <option value="recycling">Recycling</option>
+      <option value="compost">Composting</option>
+      <option value="landfill">Landfill</option>
+    </select>
+    <button id="btnSearch">Search</button>
+  </div>
+  <div class="facility-cards" id="facilityCards" aria-live="polite">
+    <!-- Facility cards will be inserted here -->
+  </div>
+</section>
+
+<!-- Environmental Impact Section -->
+<section aria-labelledby="environmental-title">
+  <h2 id="environmental-title">Environmental Impact</h2>
+  <p class="intro">See how your contributions help reduce waste and pollution.</p>
+  <div class="env-stats" role="list" aria-label="Impact statistics">
+    <div class="env-stat" role="listitem" tabindex="0">
+      <div class="number">12.8K</div>
+      <div>Households Impacted</div>
+    </div>
+    <div class="env-stat" role="listitem" tabindex="0">
+      <div class="number">450 Metric Tons</div>
+      <div>Waste Diverted</div>
+    </div>
+    <div class="env-stat" role="listitem" tabindex="0">
+      <div class="number">20.2K kg</div>
+      <div>Recycled Material</div>
+    </div>
+    <div class="env-stat" role="listitem" tabindex="0">
+      <div class="number">95%</div>
+      <div>Training Completion Rate</div>
+    </div>
+  </div>
+  <div class="env-progress-bars" aria-label="Waste diversion breakdown">
+    <div>
+      <div class="progress-bar-label">Recycled</div>
+      <div class="env-bar-wrap"><div class="env-bar bar-recycled" style="width: 65%;"></div></div>
+    </div>
+    <div>
+      <div class="progress-bar-label">Organic</div>
+      <div class="env-bar-wrap"><div class="env-bar bar-organic" style="width: 25%;"></div></div>
+    </div>
+    <div>
+      <div class="progress-bar-label">Landfill</div>
+      <div class="env-bar-wrap"><div class="env-bar bar-landfill" style="width: 10%;"></div></div>
+    </div>
+  </div>
+</section>
+
+<footer aria-label="Site Footer">
+  <div class="footer-container container">
+    <div class="footer-section">
+      <h4>GreenCity</h4>
+      <p>Building a sustainable future, one citizen at a time.</p>
+    </div>
+    <div class="footer-section">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#">Citizen App</a></li>
+        <li><a href="#">Business Solutions</a></li>
+        <li><a href="#">Community Challenges</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">Training Guides</a></li>
+        <li><a href="#">Recycling Tips</a></li>
+        <li><a href="#">Support</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Social</h4>
+      <ul>
+        <li><a href="#">Twitter</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Facility sample data
+  const facilities = [
+    { id:1, name: "Central Recycling Center", city: "Springfield", type: "recycling", address: "123 Green Ave", phone: "(555) 123-4567" },
+    { id:2, name: "Eastside Compost Facility", city: "Springfield", type: "compost", address: "456 Oak St", phone: "(555) 765-4321" },
+    { id:3, name: "North Landfill", city: "Shelbyville", type: "landfill", address: "789 Maple Dr", phone: "(555) 678-1234" },
+    { id:4, name: "Downtown Bottle Depot", city: "Springfield", type: "recycling", address: "160 Pine Rd", phone: "(555) 234-5678" },
+    { id:5, name: "Westside Compost Facility", city: "Shelbyville", type: "compost", address: "22 Elm St", phone: "(555) 345-6789" }
+  ];
+
+  const facilityCardsContainer = document.getElementById('facilityCards');
+  const btnSearch = document.getElementById('btnSearch');
+  const searchInput = document.getElementById('searchFacility');
+  const filterSelect = document.getElementById('filterType');
+
+  function createFacilityCard(facility) {
+    const div = document.createElement('div');
+    div.className = 'facility-card';
+    div.innerHTML = `
+      <h4>${facility.name}</h4>
+      <p><strong>City:</strong> ${facility.city}</p>
+      <p><strong>Type:</strong> ${facility.type.charAt(0).toUpperCase() + facility.type.slice(1)}</p>
+      <p><strong>Address:</strong> ${facility.address}</p>
+      <p><strong>Phone:</strong> ${facility.phone}</p>
+      <button type="button" aria-label="View details for ${facility.name}">View Details</button>
+    `;
+    return div;
+  }
+
+  // Render all facilities initially
+  function renderFacilities(list) {
+    facilityCardsContainer.innerHTML = '';
+    if(list.length === 0) {
+      facilityCardsContainer.innerHTML = `<p style="text-align:center; color:#666;">No facilities found.</p>`;
+      return;
+    }
+    list.forEach(facility => {
+      facilityCardsContainer.appendChild(createFacilityCard(facility));
+    });
+  }
+
+  // Search and filter facilities
+  function filterFacilities() {
+    const searchTerm = searchInput.value.trim().toLowerCase();
+    const filterType = filterSelect.value;
+
+    const filtered = facilities.filter(fac => {
+      const matchesSearch = fac.name.toLowerCase().includes(searchTerm) ||
+                            fac.city.toLowerCase().includes(searchTerm);
+      const matchesType = filterType === '' || fac.type === filterType;
+      return matchesSearch && matchesType;
+    });
+    renderFacilities(filtered);
+  }
+
+  btnSearch.addEventListener('click', filterFacilities);
+  searchInput.addEventListener('keypress', e => { if(e.key === 'Enter') filterFacilities(); });
+  filterSelect.addEventListener('change', filterFacilities);
+
+  // Initialize
+  renderFacilities(facilities);
+
+  // Photo-Based Reporting form submission
+  document.getElementById('reportWasteForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const photoInput = this.wastePhoto;
+    const descInput = this.wasteDescription;
+    if(photoInput.files.length === 0 || !descInput.value.trim()) {
+      alert('Please upload a photo and enter description');
+      return;
+    }
+
+    // Simulate adding new report to the list
+    const reportsList = document.getElementById('reportsList');
+    const newReport = document.createElement('li');
+    newReport.textContent = descInput.value.trim() + ' - Just now';
+    reportsList.prepend(newReport);
+
+    // Reset form
+    this.reset();
+    alert('Report submitted successfully!');
+  });
+
+  // Animate progress bars on page load
+  window.addEventListener('load', () => {
+    // Training progress already set inline style
+    // Environmental bars animation
+    document.querySelectorAll('.env-bar').forEach(bar => {
+      const width = bar.style.width;
+      bar.style.width = '0';
+      setTimeout(() => {
+        bar.style.width = width;
+      }, 200);
+    });
+  });
+
+  // PWA Service Worker Registration
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/service-worker.js')
+      .then(registration => {
+        console.log('SW registered: ', registration);
+        
+        // Check for updates
+        registration.addEventListener('updatefound', () => {
+          const newWorker = registration.installing;
+          newWorker.addEventListener('statechange', () => {
+            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+              // Show update available notification
+              showUpdateNotification();
+            }
+          });
+        });
+      })
+      .catch(registrationError => {
+        console.log('SW registration failed: ', registrationError);
+      });
+  });
+}
+
+// PWA Install Prompt
+let deferredPrompt;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  showInstallButton();
+});
+
+function showInstallButton() {
+  const installBtn = document.createElement('button');
+  installBtn.textContent = 'Install App';
+  installBtn.className = 'button-primary';
+  installBtn.style.position = 'fixed';
+  installBtn.style.bottom = '20px';
+  installBtn.style.right = '20px';
+  installBtn.style.zIndex = '9999';
+  installBtn.style.borderRadius = '25px';
+  installBtn.style.padding = '0.8rem 1.5rem';
+  installBtn.style.boxShadow = '0 4px 12px rgba(39, 174, 96, 0.3)';
+  
+  installBtn.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const result = await deferredPrompt.userChoice;
+      
+      if (result.outcome === 'accepted') {
+        console.log('User accepted the install prompt');
+      }
+      
+      deferredPrompt = null;
+      installBtn.remove();
+    }
+  });
+  
+  document.body.appendChild(installBtn);
+}
+
+function showUpdateNotification() {
+  const notification = document.createElement('div');
+  notification.innerHTML = `
+    <div style="position: fixed; top: 20px; right: 20px; background: #27ae60; color: white; padding: 1rem; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 9999; max-width: 300px;">
+      <p style="margin: 0 0 0.5rem 0; font-weight: 600;">Update Available!</p>
+      <p style="margin: 0 0 1rem 0; font-size: 0.9rem;">A new version of SegreGreen is available.</p>
+      <button onclick="window.location.reload()" style="background: white; color: #27ae60; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; font-weight: 600; margin-right: 0.5rem;">Update</button>
+      <button onclick="this.parentElement.parentElement.remove()" style="background: transparent; color: white; border: 1px solid white; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;">Later</button>
+    </div>
+  `;
+  document.body.appendChild(notification);
+}
+
+// Offline/Online Status
+window.addEventListener('online', () => {
+  console.log('Back online');
+  // Sync any pending data
+});
+
+window.addEventListener('offline', () => {
+  console.log('Gone offline');
+  // Show offline notification
+});
+
+// Enhanced form submission with offline support
+document.getElementById('reportWasteForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  
+  const formData = new FormData(this);
+  const reportData = {
+    photo: formData.get('wastePhoto'),
+    description: formData.get('wasteDescription'),
+    timestamp: new Date().toISOString(),
+    location: await getCurrentLocation()
+  };
+  
+  if (navigator.onLine) {
+    // Submit immediately if online
+    await submitReport(reportData);
+  } else {
+    // Store for later sync if offline
+    await storeReportOffline(reportData);
+    
+    // Register for background sync
+    if ('serviceWorker' in navigator && 'sync' in window.ServiceWorkerRegistration.prototype) {
+      const registration = await navigator.serviceWorker.ready;
+      registration.sync.register('waste-report-sync');
+    }
+  }
+  
+  // Update UI
+  const reportsList = document.getElementById('reportsList');
+  const newReport = document.createElement('li');
+  newReport.textContent = reportData.description + ' - ' + (navigator.onLine ? 'Submitted' : 'Queued for sync');
+  reportsList.prepend(newReport);
+  
+  this.reset();
+  alert(navigator.onLine ? 'Report submitted successfully!' : 'Report saved offline and will sync when connection is restored!');
+});
+
+async function getCurrentLocation() {
+  return new Promise((resolve) => {
+    if ('geolocation' in navigator) {
+      navigator.geolocation.getCurrentPosition(
+        position => resolve({
+          lat: position.coords.latitude,
+          lng: position.coords.longitude
+        }),
+        () => resolve(null)
+      );
+    } else {
+      resolve(null);
+    }
+  });
+}
+
+async function storeReportOffline(reportData) {
+  const reports = JSON.parse(localStorage.getItem('offlineReports') || '[]');
+  reports.push(reportData);
+  localStorage.setItem('offlineReports', JSON.stringify(reports));
+}
+
+async function submitReport(reportData) {
+  // Implement your API call here
+  console.log('Submitting report:', reportData);
+  // return fetch('/api/reports', { method: 'POST', body: JSON.stringify(reportData) });
+}
+
+</script>
+
+</body>
+</html>

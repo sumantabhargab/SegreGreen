@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SegreGreen - Offline</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f6fafe;
+      color: #203945;
+      text-align: center;
+      padding: 2rem;
+      margin: 0;
+    }
+    .offline-container {
+      max-width: 400px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .offline-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      color: #27ae60;
+    }
+    h1 {
+      color: #27ae60;
+      margin-bottom: 1rem;
+    }
+    button {
+      background-color: #27ae60;
+      color: white;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="offline-container">
+    <div class="offline-icon">🌱</div>
+    <h1>You're Offline</h1>
+    <p>It looks like you're not connected to the internet. Don't worry, you can still view cached content and submit reports when you're back online.</p>
+    <button onclick="window.location.reload()">Try Again</button>
+  </div>
+</body>
+</html>
