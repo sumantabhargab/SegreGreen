@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SegreGreen – Report Issues</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0b1b13; --card:#11271c; --muted:#9ee6bf; --text:#e8fff2; --accent:#27c27a; --accent2:#1aa364; }
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); scroll-behavior: smooth; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 960px; margin: 0 auto; padding: 16px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; position:sticky; top:0; background:linear-gradient(180deg, rgba(11,27,19,0.95), rgba(11,27,19,0.7)); backdrop-filter: blur(8px); z-index: 10; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:0.3px; }
+    .logo { width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,var(--accent),var(--accent2)); display:grid; place-items:center; color:#082414; font-weight:800; }
+    nav { display:flex; gap:10px; flex-wrap: wrap; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 14px; border-radius:12px; border:1px solid rgba(255,255,255,0.08); background:#12281e; color:var(--text); font-weight:600; font-size:14px; min-height: 44px; transition: all 0.2s ease; cursor: pointer; }
+    .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color:#082414; border:none; }
+    .btn.ghost { background: transparent; border-color: rgba(255,255,255,0.12); }
+    .btn:hover, .btn:focus { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(39, 194, 122, 0.2); }
+    .btn.primary:hover { box-shadow: 0 4px 16px rgba(39, 194, 122, 0.4); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .grid { display:grid; gap:16px; }
+    .hero { text-align: center; padding: 20px 0; }
+    .hero h1 { font-size: clamp(24px, 5vw, 36px); line-height:1.15; margin:0 0 12px; }
+    .hero p { color:#cfeede; margin:0; font-size:16px; max-width: 600px; margin: 0 auto; }
+    .card { background: linear-gradient(180deg, rgba(17,39,28,0.9), rgba(14,31,23,0.9)); border:1px solid rgba(255,255,255,0.06); border-radius:16px; padding:20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.2s ease; }
+    .card:hover { transform: translateY(-2px); }
+    .section-title { font-weight:700; font-size:20px; margin:0 0 16px; }
+    
+    .form-group { margin-bottom: 20px; }
+    .form-label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--muted); }
+    .form-input, .form-select, .form-textarea { 
+      width: 100%; 
+      padding: 12px 16px; 
+      border: 1px solid rgba(255,255,255,0.08); 
+      border-radius: 12px; 
+      background: #0e231a; 
+      color: var(--text); 
+      font-family: inherit; 
+      font-size: 14px;
+      min-height: 44px;
+      transition: border-color 0.2s ease;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { 
+      outline: none; 
+      border-color: var(--accent); 
+      box-shadow: 0 0 0 2px rgba(39, 194, 122, 0.1);
+    }
+    .form-textarea { min-height: 100px; resize: vertical; }
+    
+    .photo-upload { 
+      border: 2px dashed rgba(255,255,255,0.12); 
+      border-radius: 12px; 
+      padding: 24px; 
+      text-align: center; 
+      transition: border-color 0.2s ease;
+      cursor: pointer;
+    }
+    .photo-upload:hover { border-color: var(--accent); }
+    .photo-upload.dragover { border-color: var(--accent); background: rgba(39, 194, 122, 0.05); }
+    .photo-preview { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 12px; margin-top: 16px; }
+    .photo-item { position: relative; border-radius: 8px; overflow: hidden; aspect-ratio: 1; }
+    .photo-item img { width: 100%; height: 100%; object-fit: cover; }
+    .photo-remove { position: absolute; top: 4px; right: 4px; background: rgba(0,0,0,0.7); color: white; border: none; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; font-size: 12px; }
+    
+    .location-info { 
+      background: rgba(39, 194, 122, 0.1); 
+      border: 1px solid var(--accent); 
+      border-radius: 12px; 
+      padding: 12px; 
+      margin-top: 12px; 
+      font-size: 14px;
+    }
+    
+    .quick-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 24px; }
+    .recent-reports { margin-top: 24px; }
+    .report-item { display: flex; align-items: center; gap: 12px; padding: 12px; background: #0e231a; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; margin-bottom: 12px; }
+    .report-status { padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+    .status-pending { background: rgba(255, 193, 7, 0.2); color: #ffc107; }
+    .status-progress { background: rgba(13, 202, 240, 0.2); color: #0dcaf0; }
+    .status-resolved { background: rgba(25, 135, 84, 0.2); color: #198754; }
+
+    /* Mobile Responsive */
+    @media (max-width: 480px) {
+      .container { padding: 12px; }
+      header { padding: 8px 0; }
+      .brand { font-size: 14px; }
+      .logo { width: 32px; height: 32px; }
+      .btn { padding: 8px 12px; font-size: 13px; }
+      .hero h1 { font-size: 22px; }
+      .card { padding: 16px; }
+      .quick-actions { grid-template-columns: 1fr; }
+      .photo-preview { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .footer { padding:32px 0; color:#cfeede; font-size:12px; text-align:center; }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <div class="brand"><div class="logo">SG</div><div>SegreGreen</div></div>
+    <nav>
+      <a class="btn ghost" href="index.html">Home</a>
+      <a class="btn ghost" href="training.html">Training</a>
+      <a class="btn ghost" href="report.html">Report</a>
+    <a class="btn ghost" href="facilities.html">Maps</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Report Waste Issues</h1>
+      <p>Help keep your community clean by reporting waste management issues. Track resolution status and earn Green Credits.</p>
+    </section>
+
+    <div class="grid">
+      <!-- Report Form -->
+      <section class="card">
+        <div class="section-title">🚨 New Report</div>
+        <form id="reportForm">
+          <div class="form-group">
+            <label class="form-label">Issue Type</label>
+            <select class="form-select" required>
+              <option value="broken-bin">Broken/Damaged Bin</option>
+              <option value="hazardous">Hazardous Waste</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea class="form-textarea" placeholder="Describe the issue in detail..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">📸 Upload Photos</label>
+            <div class="photo-upload" id="photoUpload">
+              <div>📷 Click or drag photos here</div>
+              <small style="color: #9ee6bf; margin-top: 8px; display: block;">Max 5 photos, up to 10MB each</small>
+              <input type="file" id="photoInput" multiple accept="image/*" style="display: none;">
+            </div>
+            <div class="photo-preview" id="photoPreview"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">📍 Location</label>
+            <input type="text" class="form-input" placeholder="Enter address or landmark" required>
+            <button type="button" class="btn" id="useCurrentLocation" style="margin-top: 8px;">
+              📍 Use Current Location
+            </button>
+            <div class="location-info" id="locationInfo" style="display: none;">
+              <strong>📍 Current Location:</strong><br>
+              <span id="locationText">Getting location...</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Priority Level</label>
+            <select class="form-select" required>
+              <option value="">Select priority</option>
+              <option value="low">Low - Minor issue</option>
+              <option value="medium">Medium - Needs attention</option>
+              <option value="high">High - Urgent</option>
+              <option value="critical">Critical - Health hazard</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Your Contact (Optional)</label>
+            <input type="email" class="form-input" placeholder="email@example.com">
+            <small style="color: #9ee6bf;">For updates on resolution status</small>
+          </div>
+
+          <button type="submit" class="btn primary" style="width: 100%; margin-top: 16px;">
+            📝 Submit Report
+          </button>
+        </form>
+      </section>
+
+      <!-- Quick Actions -->
+      <section class="card">
+        <div class="section-title">⚡ Quick Actions</div>
+        <div class="quick-actions">
+          <a class="btn" href="https://youtu.be/5V8D8Cw2oFM" target="_blank">
+            📹 How to Report
+          </a>
+          <a class="btn" href="#my-reports">
+            📋 My Reports
+          </a>
+          <a class="btn" href="log.html">
+            📊 Daily Log
+          </a>
+          <a class="btn" href="map.html">
+            🗺️ Issue Map
+          </a>
+        </div>
+      </section>
+
+      <!-- Recent Reports -->
+      <section class="card recent-reports">
+        <div class="section-title">📋 Your Recent Reports</div>
+        
+        <div class="report-item">
+          <div style="flex: 1;">
+            <div style="font-weight: 600;">Overflowing bin at Park Street</div>
+            <div style="font-size: 12px; color: #9ee6bf; margin-top: 4px;">Reported 2 days ago • ID: #SG-2025-001</div>
+          </div>
+          <div class="report-status status-progress">In Progress</div>
+        </div>
+
+        <div class="report-item">
+          <div style="flex: 1;">
+            <div style="font-weight: 600;">Illegal dumping near Market</div>
+            <div style="font-size: 12px; color: #9ee6bf; margin-top: 4px;">Reported 5 days ago • ID: #SG-2025-002</div>
+          </div>
+          <div class="report-status status-resolved">Resolved</div>
+        </div>
+
+        <div class="report-item">
+          <div style="flex: 1;">
+            <div style="font-weight: 600;">Broken recycling bin</div>
+            <div style="font-size: 12px; color: #9ee6bf; margin-top: 4px;">Reported 1 week ago • ID: #SG-2025-003</div>
+          </div>
+          <div class="report-status status-pending">Pending</div>
+        </div>
+
+        <a class="btn ghost" href="tickets.html" style="margin-top: 16px;">
+          View All Reports →
+        </a>
+      </section>
+
+      <!-- Impact Stats -->
+      <section class="card">
+        <div class="section-title">🏆 Your Impact</div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 16px; text-align: center;">
+          <div>
+            <div style="font-size: 24px; font-weight: 800; color: var(--muted);">7</div>
+            <div style="font-size: 12px; color: #cfeede;">Reports Filed</div>
+          </div>
+          <div>
+            <div style="font-size: 24px; font-weight: 800; color: var(--muted);">5</div>
+            <div style="font-size: 12px; color: #cfeede;">Issues Resolved</div>
+          </div>
+          <div>
+            <div style="font-size: 24px; font-weight: 800; color: var(--muted);">140</div>
+            <div style="font-size: 12px; color: #cfeede;">Green Credits</div>
+          </div>
+          <div>
+            <div style="font-size: 24px; font-weight: 800; color: var(--muted);">12</div>
+            <div style="font-size: 12px; color: #cfeede;">Community Rank</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer container">
+    <div>© 2025 SegreGreen • Clean & Green Technology</div>
+    <div style="margin-top:6px;">
+      <a href="index.html">Home</a> • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a>
+    </div>
+  </footer>
+
+  <script>
+    // Photo upload functionality
+    const photoUpload = document.getElementById('photoUpload');
+    const photoInput = document.getElementById('photoInput');
+    const photoPreview = document.getElementById('photoPreview');
+    let uploadedPhotos = [];
+
+    photoUpload.addEventListener('click', () => photoInput.click());
+    photoUpload.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      photoUpload.classList.add('dragover');
+    });
+    photoUpload.addEventListener('dragleave', () => {
+      photoUpload.classList.remove('dragover');
+    });
+    photoUpload.addEventListener('drop', (e) => {
+      e.preventDefault();
+      photoUpload.classList.remove('dragover');
+      handleFiles(e.dataTransfer.files);
+    });
+
+    photoInput.addEventListener('change', (e) => {
+      handleFiles(e.target.files);
+    });
+
+    function handleFiles(files) {
+      Array.from(files).forEach(file => {
+        if (file.type.startsWith('image/') && uploadedPhotos.length < 5) {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const photoId = Date.now() + Math.random();
+            uploadedPhotos.push({ id: photoId, file, url: e.target.result });
+            renderPhotos();
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+    }
+
+    function renderPhotos() {
+      photoPreview.innerHTML = uploadedPhotos.map(photo => `
+        <div class="photo-item">
+          <img src="${photo.url}" alt="Uploaded photo">
+          <button class="photo-remove" onclick="removePhoto(${photo.id})">×</button>
+        </div>
+      `).join('');
+    }
+
+    function removePhoto(photoId) {
+      uploadedPhotos = uploadedPhotos.filter(photo => photo.id !== photoId);
+      renderPhotos();
+    }
+
+    // Location functionality
+    const useLocationBtn = document.getElementById('useCurrentLocation');
+    const locationInfo = document.getElementById('locationInfo');
+    const locationText = document.getElementById('locationText');
+
+    useLocationBtn.addEventListener('click', () => {
+      if (navigator.geolocation) {
+        useLocationBtn.disabled = true;
+        useLocationBtn.textContent = '📍 Getting location...';
+        locationInfo.style.display = 'block';
+        
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            const { latitude, longitude } = position.coords;
+            locationText.textContent = `Lat: ${latitude.toFixed(6)}, Lng: ${longitude.toFixed(6)}`;
+            useLocationBtn.textContent = '✅ Location captured';
+            useLocationBtn.disabled = false;
+          },
+          (error) => {
+            locationText.textContent = 'Unable to get location. Please enter manually.';
+            locationText.style.color = '#ff6b6b';
+            useLocationBtn.textContent = '❌ Location failed';
+            useLocationBtn.disabled = false;
+          }
+        );
+      } else {
+        alert('Geolocation is not supported by this browser.');
+      }
+    });
+
+    // Form submission
+    const reportForm = document.getElementById('reportForm');
+    reportForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      // Show loading state
+      const submitBtn = reportForm.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = '⏳ Submitting...';
+      submitBtn.disabled = true;
+      
+      // Simulate submission
+      setTimeout(() => {
+        alert('✅ Report submitted successfully! You\'ll receive updates via email. Report ID: #SG-2025-' + String(Math.floor(Math.random() * 1000)).padStart(3, '0'));
+        reportForm.reset();
+        uploadedPhotos = [];
+        renderPhotos();
+        locationInfo.style.display = 'none';
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+      }, 2000);
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>="">Select issue type</option>
+              <option value="overflowing">Overflowing Bins</option>
+              <option value="littering">Public Littering</option>
+              <option value="illegal-dumping">Illegal Dumping</option>
+              <option value="missed-collection">Missed Collection</option>
+             

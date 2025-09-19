@@ -1,0 +1,6 @@
+{
+  "devDependencies": {
+    "vite": "^7.1.5",
+    "vite-plugin-pwa": "^1.0.3"
+  }
+}

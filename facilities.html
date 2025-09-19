@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SegreGreen – Facilities Map</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS (no SRI to avoid integrity blocking) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+
+  <style>
+    :root { --bg:#0b1b13; --card:#11271c; --muted:#9ee6bf; --text:#e8fff2; --accent:#27c27a; --accent2:#1aa364; }
+
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 960px; margin: 0 auto; padding: 16px; }
+
+    header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0;
+      position:sticky; top:0; background:linear-gradient(180deg, rgba(11,27,19,0.95), rgba(11,27,19,0.7));
+      backdrop-filter: blur(8px); z-index: 1000; }
+
+    .brand { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:0.3px; }
+    .logo { width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,var(--accent),var(--accent2));
+      display:grid; place-items:center; color:#082414; font-weight:800; }
+    nav { display:flex; gap:10px; flex-wrap: wrap; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 14px; border-radius:12px;
+      border:1px solid rgba(255,255,255,0.08); background:#12281e; color:var(--text); font-weight:600; font-size:14px;
+      min-height:44px; cursor:pointer; transition:0.2s; }
+    .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color:#082414; border:none; }
+    .btn.ghost { background: transparent; border-color: rgba(255,255,255,0.12); }
+    .btn:hover, .btn:focus { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(39,194,122,0.2); }
+    .btn.primary:hover { box-shadow: 0 4px 16px rgba(39,194,122,0.4); }
+    .btn.active { background: var(--accent); color:#082414; }
+    .grid { display:grid; gap:16px; }
+    .hero { text-align:center; padding:20px 0; }
+    .hero h1 { font-size: clamp(24px, 5vw, 36px); line-height:1.15; margin:0 0 12px; }
+    .hero p { color:#cfeede; margin:0; font-size:16px; max-width:600px; margin-inline:auto; }
+
+    .card { background: linear-gradient(180deg, rgba(17,39,28,0.9), rgba(14,31,23,0.9));
+      border:1px solid rgba(255,255,255,0.06); border-radius:16px; padding:20px; }
+
+    .section-title { font-weight:700; font-size:20px; margin:0 0 16px; }
+
+    /* Map sizing + stacking */
+    .map-container { height:400px; background:#0e231a; border-radius:12px; position:relative; overflow:hidden;
+      border:1px solid rgba(255,255,255,0.06); }
+    #gmap { position:relative; height:100%; width:100%; z-index: 1; }
+    /* Make Leaflet panes above site decorations */
+    .leaflet-pane, .leaflet-top, .leaflet-bottom { z-index: 500 !important; }
+    .leaflet-container { background: #0e231a; font: inherit; }
+
+    .search-bar { display:flex; gap:12px; margin-bottom:16px; }
+    .search-input { flex:1; padding:12px 16px; border:1px solid rgba(255,255,255,0.08); border-radius:12px; background:#0e231a; color:var(--text); }
+    .search-input:focus { outline:none; border-color:var(--accent); }
+
+    .filters { display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap; }
+    .filter-btn { padding:8px 16px; border:1px solid rgba(255,255,255,0.12); border-radius:20px; background:transparent; color:var(--text); font-size:14px; cursor:pointer; transition:0.2s; }
+    .filter-btn.active { background:var(--accent); color:#082414; border-color:var(--accent); }
+
+    .facilities-grid { display:grid; gap:12px; }
+    .facility-item { display:flex; align-items:center; gap:16px; padding:16px; background:#0e231a; border:1px solid rgba(255,255,255,0.06); border-radius:12px; cursor:pointer; }
+    .facility-item:hover { border-color:var(--accent); transform:translateY(-1px); }
+    .facility-icon { width:48px; height:48px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:24px; }
+    .facility-info { flex:1; }
+
+    .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:16px; margin-bottom:20px; }
+    .stat-card { text-align:center; padding:16px; background:#0e231a; border:1px solid rgba(255,255,255,0.06); border-radius:12px; }
+    .stat-number { font-size:24px; font-weight:800; color:var(--muted); }
+    .stat-label { font-size:12px; color:#cfeede; margin-top:4px; }
+
+    @media (max-width:480px){
+      .container{padding:12px;}
+      .hero h1{font-size:22px;}
+      .card{padding:16px;}
+      .search-bar{flex-direction:column;}
+      .facility-item{flex-direction:column; text-align:center;}
+      .filters{justify-content:center;}
+      .map-container{height:300px;}
+    }
+    @media (min-width:481px) and (max-width:720px){ .facilities-grid{grid-template-columns:1fr;} }
+    @media (min-width:721px){ .facilities-grid{grid-template-columns:repeat(2,1fr);} }
+
+    .footer { padding:32px 0; color:#cfeede; font-size:12px; text-align:center; }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <div class="brand"><div class="logo">SG</div><div>SegreGreen</div></div>
+    <nav>
+      <a class="btn ghost" href="index.html">Home</a>
+      <a class="btn ghost" href="training.html">Training</a>
+      <a class="btn ghost" href="report.html">Report</a>
+      <a class="btn primary" href="facilities.html">Map</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Facilities Near You</h1>
+      <p>Find recycling centers, e-waste collection points, composting facilities, and scrap dealers in your area.</p>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <div class="section-title">🗺️ Interactive Map</div>
+
+        <div class="search-bar">
+          <input type="text" class="search-input" placeholder="Enter your location or pincode..." id="locationSearch">
+          <button class="btn primary" onclick="searchLocation()">🔍 Search</button>
+          <button class="btn" onclick="useCurrentLocation()">📍 Current</button>
+        </div>
+
+        <div class="filters">
+          <button class="filter-btn active" data-type="all">All</button>
+          <button class="filter-btn" data-type="scrap">♻️ Scrap</button>
+          <button class="filter-btn" data-type="ewaste">⚡ E-waste</button>
+          <button class="filter-btn" data-type="compost">🌱 Compost</button>
+          <button class="filter-btn" data-type="recycling">🔄 Recycling</button>
+        </div>
+
+        <div class="map-container">
+          <div id="gmap" aria-label="Map"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">📊 Nearby Statistics</div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-number">24</div><div class="stat-label">Total Facilities</div></div>
+          <div class="stat-card"><div class="stat-number">8</div><div class="stat-label">Scrap Dealers</div></div>
+          <div class="stat-card"><div class="stat-number">5</div><div class="stat-label">E-waste Centers</div></div>
+          <div class="stat-card"><div class="stat-number">11</div><div class="stat-label">Recycling Units</div></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer container">
+    <div>© 2025 SegreGreen - Clean & Green Technology</div>
+    <div style="margin-top:6px;">
+      <a href="index.html">Home</a> - <a href="privacy.html">Privacy</a> - <a href="terms.html">Terms</a>
+    </div>
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    // Initialize Leaflet
+    const center = { lat: 26.747, lng: 94.25 }; // Guwahati
+    const map = L.map('gmap', {
+      zoomControl: true,
+      attributionControl: true
+    }).setView([center.lat, center.lng], 12);
+
+    // OSM tiles (HTTPS)
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 20,
+      attribution: '© SegreGreen</a> '
+    }).addTo(map);
+    map.attributionControl.setPrefix('');
+
+    // Base marker
+    L.marker([center.lat, center.lng]).addTo(map).bindPopup('SegreGreen').openPopup();
+
+    // Controls happen to sit above other UI via z-index rules defined earlier
+    function useCurrentLocation() {
+      if (!navigator.geolocation) { alert('Geolocation not supported'); return; }
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const p = [pos.coords.latitude, pos.coords.longitude];
+          map.setView(p, 14);
+          L.marker(p).addTo(map).bindPopup('You are here').openPopup();
+          document.getElementById('locationSearch').value = 'Current Location';
+        },
+        () => alert('Location access denied')
+      );
+    }
+    window.useCurrentLocation = useCurrentLocation;
+
+    function searchLocation() {
+      const q = document.getElementById('locationSearch').value.trim();
+      if (!q) return;
+      window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`, '_blank');
+    }
+    window.searchLocation = searchLocation;
+  </script>
+</body>
+</html>

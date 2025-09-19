@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SegreGreen – Training Modules</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0b1b13; --card:#11271c; --muted:#9ee6bf; --text:#e8fff2; --accent:#27c27a; --accent2:#1aa364; }
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); scroll-behavior: smooth; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 960px; margin: 0 auto; padding: 16px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; position:sticky; top:0; background:linear-gradient(180deg, rgba(11,27,19,0.95), rgba(11,27,19,0.7)); backdrop-filter: blur(8px); z-index: 10; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:0.3px; }
+    .logo { width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,var(--accent),var(--accent2)); display:grid; place-items:center; color:#082414; font-weight:800; }
+    nav { display:flex; gap:10px; flex-wrap: wrap; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 14px; border-radius:12px; border:1px solid rgba(255,255,255,0.08); background:#12281e; color:var(--text); font-weight:600; font-size:14px; min-height: 44px; transition: all 0.2s ease; cursor: pointer; }
+    .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color:#082414; border:none; }
+    .btn.ghost { background: transparent; border-color: rgba(255,255,255,0.12); }
+    .btn:hover, .btn:focus { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(39, 194, 122, 0.2); }
+    .btn.primary:hover { box-shadow: 0 4px 16px rgba(39, 194, 122, 0.4); }
+    .grid { display:grid; gap:16px; }
+    .hero { text-align: center; padding: 24px 0; }
+    .hero h1 { font-size: clamp(24px, 5vw, 36px); line-height:1.15; margin:0 0 12px; }
+    .hero p { color:#cfeede; margin:0; font-size:16px; max-width: 600px; margin: 0 auto; }
+    .card { background: linear-gradient(180deg, rgba(17,39,28,0.9), rgba(14,31,23,0.9)); border:1px solid rgba(255,255,255,0.06); border-radius:16px; padding:20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.2s ease; }
+    .card:hover { transform: translateY(-2px); }
+    .section-title { font-weight:700; font-size:20px; margin:0 0 16px; }
+    .module { margin-bottom: 24px; }
+    .module-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .module-icon { width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: grid; place-items: center; font-size: 24px; }
+   
+    .module-title { font-size: 20px; font-weight: 700; margin: 0 0 8px; }
+    .module-desc { color: #cfeede; margin: 0 0 16px; line-height: 1.5; }
+    .lesson-list { display: grid; gap: 12px; }
+    .lesson { display: flex; align-items: center; gap: 12px; padding: 12px; background: #0e231a; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; }
+    .lesson-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .lesson-content { flex: 1; }
+    .lesson-title { font-weight: 600; margin: 0 0 4px; }
+    .lesson-time { font-size: 12px; color: #9ee6bf; }
+    .progress-bar { width: 100%; height: 4px; background: #0e231a; border-radius: 2px; margin: 16px 0; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 2px; transition: width 0.3s ease; }
+    .quiz-card { background: linear-gradient(135deg, rgba(39, 194, 122, 0.1), rgba(26, 163, 100, 0.1)); border: 1px solid var(--accent); }
+    .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin-top: 16px; }
+
+    /* Mobile Responsive */
+    @media (max-width: 480px) {
+      .container { padding: 12px; }
+      header { padding: 8px 0; }
+      .brand { font-size: 14px; }
+      .logo { width: 32px; height: 32px; }
+      nav { gap: 8px; }
+      .btn { padding: 8px 12px; font-size: 13px; }
+      .hero h1 { font-size: 22px; }
+      .hero p { font-size: 14px; }
+      .card { padding: 16px; }
+      .module-header { flex-direction: column; text-align: center; }
+      .module-icon { width: 40px; height: 40px; }
+      .actions { grid-template-columns: 1fr; }
+    }
+
+    @media (min-width: 481px) and (max-width: 720px) {
+      .actions { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .footer { padding:32px 0; color:#cfeede; font-size:12px; text-align:center; }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <div class="brand"><div class="logo">SG</div><div>SegreGreen</div></div>
+    <nav>
+      <a class="btn ghost" href="index.html">Home</a>
+      <a class="btn ghost" href="training.html">Training</a>
+      <a class="btn ghost" href="report.html">Report</a>
+    <a class="btn ghost" href="facilities.html">Maps</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Training Modules</h1>
+      <p>Master waste segregation, composting, and e-waste management through interactive lessons and hands-on practice.</p>
+    </section>
+
+    <div class="grid">
+      <!-- Segregation Module -->
+      <section class="card module" id="segregation">
+        <div class="module-header">
+          <div class="module-icon">🗂️</div>
+          <div class="module-content">
+            <h2 class="module-title">Waste Segregation 101</h2>
+            <p class="module-desc">Learn the 3-bin system: dry, wet, and reject waste with practical examples and best practices.</p>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 65%;"></div>
+            </div>
+            <small style="color: #9ee6bf;">Progress: 65% Complete</small>
+          </div>
+        </div>
+        
+        <div class="lesson-list">
+          <div class="lesson">
+            <div class="lesson-dot"></div>
+            <div class="lesson-content">
+              <div class="lesson-title">Understanding the 3-Bin System</div>
+              <div class="lesson-time">5 min • Interactive</div>
+            </div>
+            <a class="btn" href="https://youtu.be/q5mXzW9S9dI" target="_blank">Watch</a>
+          </div>
+          
+          <div class="lesson">
+            <div class="lesson-dot"></div>
+            <div class="lesson-content">
+              <div class="lesson-title">Dry Waste: Do's and Don'ts</div>
+              <div class="lesson-time">4 min • Examples</div>
+            </div>
+            <a class="btn" href="https://youtu.be/MkKnC5PgDyE" target="_blank">Watch</a>
+          </div>
+          
+          <div class="lesson">
+            <div class="lesson-dot"></div>
+            <div class="lesson-content">
+              <div class="lesson-title">Wet Waste Management</div>
+              <div class="lesson-time">3 min • Practical</div>
+            </div>
+            <a class="btn" href="https://youtu.be/7b5-7VZyZ9Q" target="_blank">Watch</a>
+          </div>
+          
+          <div class="lesson">
+            <div class="lesson-dot"></div>
+            <div class="lesson-content">
+              <div class="lesson-title">Reject Waste Identification</div>
+              <div class="lesson-time">6 min • Quiz</div>
+            </div>
+            <a class="btn ghost" href="#quiz1">Take Quiz</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Composting Module -->
+      <section class="card module" id="compost">
+        <div class="module-header">
+          <div class="module-icon">🌱</div>
+          <div class="module-content">
+            <h2 class="module-title">Home Composting</h2>
+            <p class="module-desc">Turn your wet waste into nutrient-rich compost with simple, odor-free techniques.</p>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 30%;"></div>
+            </div>
+            <small style="color: #9ee6bf;">Progress: 30% Complete</small>
+          </div>
+        </div>
+        
+        <div class="lesson-list">
+          <div class="lesson">
+            <div class="lesson-dot"></div>
+            <div class="lesson-content">
+              <div class="lesson-title">Composting Basics & Benefits</div>
+              <div class="lesson-time">7 min • Introduction</div>
+            </div>
+            <a class="btn" href="https://youtu.be/QG7WmZsEwWc" target="_blank">Watch</a>
+          </div>
+          
+          <div class="lesson">
+            <div class="lesson-dot"></div>
+            <div class="lesson-content">
+              <div class="lesson-title">Setting Up Your Compost Bin</div>
+              <div class="lesson-time">5 min • DIY Guide</div>
+            </div>
+            <a class="btn" href="https://youtu.be/7b5-7VZyZ9Q" target="_blank">Watch</a>
+          </div>
+          
+          <div class="lesson">
+            <div class="lesson-dot"></div>
+            <div class="lesson-content">
+              <div class="lesson-title">Brown vs Green Materials</div>
+              <div class="lesson-time">4 min • Classification</div>
+            </div>
+            <a class="btn ghost" href="#lesson">Start</a>
+          </div>
+          
+          <div class="lesson">
+            <div class="lesson-dot"></div>
+            <div class="lesson-content">
+              <div class="lesson-title">Troubleshooting Common Issues</div>
+              <div class="lesson-time">8 min • Problem Solving</div>
+            </div>
+            <a class="btn ghost" href="#lesson">Start</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- E-waste Module -->
+      <section class="card module" id="ewaste">
+        <div class="module-header">
+          <div class="module-icon">⚡</div>
+          <div class="module-content">
+            <h2 class="module-title">E-waste Management</h2>
+            <p class="module-desc">Safely handle, store, and recycle electronic waste including batteries, cables, and appliances.</p>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 10%;"></div>
+            </div>
+            <small style="color: #9ee6bf;">Progress: 10% Complete</small>
+          </div>
+        </div>
+        
+        <div class="lesson-list">
+          <div class="lesson">
+            <div class="lesson-dot"></div>
+            <div class="lesson-content">
+              <div class="lesson-title">What is E-waste?</div>
+              <div class="lesson-time">5 min • Definition</div>
+            </div>
+            <a class="btn" href="https://youtu.be/0G0U0lq0t0o" target="_blank">Watch</a>
+          </div>
+          
+          <div class="lesson">
+            <div class="lesson-dot"></div>
+            <div class="lesson-content">
+              <div class="lesson-title">Battery Safety & Storage</div>
+              <div class="lesson-time">6 min • Safety Guide</div>
+            </div>
+            <a class="btn ghost" href="#lesson">Start</a>
+          </div>
+          
+          <div class="lesson">
+            <div class="lesson-dot"></div>
+            <div class="lesson-content">
+              <div class="lesson-title">Cable & Component Sorting</div>
+              <div class="lesson-time">4 min • Practical</div>
+            </div>
+            <a class="btn ghost" href="#lesson">Start</a>
+          </div>
+          
+          <div class="lesson">
+            <div class="lesson-dot"></div>
+            <div class="lesson-content">
+              <div class="lesson-title">Finding E-waste Collection Centers</div>
+              <div class="lesson-time">3 min • Local Guide</div>
+            </div>
+            <a class="btn ghost" href="map.html">View Map</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Quiz -->
+      <section class="card quiz-card" id="quiz">
+        <div class="section-title">🧠 Quick Knowledge Check</div>
+        <p style="margin: 0 0 16px; color: #cfeede;">Test your understanding with interactive quizzes after each module.</p>
+        <div class="actions">
+          <a class="btn primary" href="#quiz1">Segregation Quiz</a>
+          <a class="btn" href="#quiz2">Composting Quiz</a>
+          <a class="btn" href="#quiz3">E-waste Quiz</a>
+          <a class="btn" href="leaderboard.html">View Scores</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer container">
+    <div>© 2025 SegreGreen • Clean & Green Technology</div>
+    <div style="margin-top:6px;">
+      <a href="index.html">Home</a> • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a>
+    </div>
+  </footer>
+
+  <script>
+    // Simple progress tracking
+    const lessons = document.querySelectorAll('.lesson');
+    lessons.forEach(lesson => {
+      const btn = lesson.querySelector('.btn');
+      if (btn && !btn.classList.contains('ghost')) {
+        btn.addEventListener('click', () => {
+          lesson.style.opacity = '0.7';
+          setTimeout(() => lesson.style.opacity = '1', 300);
+        });
+      }
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

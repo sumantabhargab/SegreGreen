@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SegreGreen – Community Leaderboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0b1b13; --card:#11271c; --muted:#9ee6bf; --text:#e8fff2; --accent:#27c27a; --accent2:#1aa364; }
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); scroll-behavior: smooth; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 960px; margin: 0 auto; padding: 16px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; position:sticky; top:0; background:linear-gradient(180deg, rgba(11,27,19,0.95), rgba(11,27,19,0.7)); backdrop-filter: blur(8px); z-index: 10; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:0.3px; }
+    .logo { width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,var(--accent),var(--accent2)); display:grid; place-items:center; color:#082414; font-weight:800; }
+    nav { display:flex; gap:10px; flex-wrap: wrap; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 14px; border-radius:12px; border:1px solid rgba(255,255,255,0.08); background:#12281e; color:var(--text); font-weight:600; font-size:14px; min-height: 44px; transition: all 0.2s ease; cursor: pointer; }
+    .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color:#082414; border:none; }
+    .btn.ghost { background: transparent; border-color: rgba(255,255,255,0.12); }
+    .btn:hover, .btn:focus { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(39, 194, 122, 0.2); }
+    .btn.primary:hover { box-shadow: 0 4px 16px rgba(39, 194, 122, 0.4); }
+    .btn.active { background: var(--accent); color: #082414; }
+    .grid { display:grid; gap:16px; }
+    .hero { text-align: center; padding: 20px 0; }
+    .hero h1 { font-size: clamp(24px, 5vw, 36px); line-height:1.15; margin:0 0 12px; }
+    .hero p { color:#cfeede; margin:0; font-size:16px; max-width: 600px; margin: 0 auto; }
+    .card { background: linear-gradient(180deg, rgba(17,39,28,0.9), rgba(14,31,23,0.9)); border:1px solid rgba(255,255,255,0.06); border-radius:16px; padding:20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.2s ease; }
+    .card:hover { transform: translateY(-2px); }
+    .section-title { font-weight:700; font-size:20px; margin:0 0 16px; }
+    
+    .period-tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; justify-content: center; }
+    .period-tab { padding: 8px 16px; border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; background: transparent; color: var(--text); font-size: 14px; cursor: pointer; transition: all 0.2s ease; }
+    .period-tab.active { background: var(--accent); color: #082414; border-color: var(--accent); }
+    
+    .my-rank-card { background: linear-gradient(135deg, rgba(39, 194, 122, 0.15), rgba(26, 163, 100, 0.1)); border: 1px solid var(--accent); }
+    .rank-item { display: flex; align-items: center; gap: 16px; padding: 16px; background: #0e231a; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; margin-bottom: 12px; position: relative; }
+    .rank-item.top-3 { border-color: var(--accent); }
+    .rank-item.me { background: linear-gradient(135deg, rgba(39, 194, 122, 0.1), rgba(26, 163, 100, 0.05)); border-color: var(--accent); }
+    
+    .rank-number { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; }
+    .rank-1 { background: linear-gradient(135deg, #ffd700, #ffb300); color: #000; }
+    .rank-2 { background: linear-gradient(135deg, #c0c0c0, #a0a0a0); color: #000; }
+    .rank-3 { background: linear-gradient(135deg, #cd7f32, #b8860b); color: #000; }
+    .rank-other { background: #12281e; color: var(--muted); }
+    
+    .user-info { flex: 1; }
+    .user-name { font-weight: 600; margin-bottom: 4px; }
+    .user-location { font-size: 12px; color: #9ee6bf; margin-bottom: 8px; }
+    .user-stats { display: flex; gap: 16px; font-size: 12px; color: #cfeede; }
+    
+    .points { display: flex; flex-direction: column; align-items: center; min-width: 80px; }
+    .points-value { font-size: 18px; font-weight: 800; color: var(--accent); }
+    .points-label { font-size: 10px; color: #9ee6bf; }
+    
+    .achievement-badges { display: flex; gap: 4px; margin-top: 8px; }
+    .badge { padding: 2px 8px; border-radius: 12px; font-size: 10px; font-weight: 600; }
+    .badge.eco-warrior { background: rgba(25, 135, 84, 0.2); color: #198754; }
+    .badge.recycler { background: rgba(13, 202, 240, 0.2); color: #0dcaf0; }
+    .badge.composting { background: rgba(25, 135, 84, 0.2); color: #20c997; }
+    
+    .categories { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .category-card { text-align: center; padding: 20px; }
+    .category-icon { font-size: 48px; margin-bottom: 12px; }
+    .category-title { font-weight: 600; margin-bottom: 8px; }
+    .category-desc { font-size: 14px; color: #9ee6bf; }
+    
+    .rewards-section { margin-top: 20px; }
+    .reward-item { display: flex; align-items: center; gap: 12px; padding: 12px; background: #0e231a; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; margin-bottom: 8px; }
+    .reward-icon { width: 40px; height: 40px; border-radius: 8px; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: flex; align-items: center; justify-content: center; }
+    
+    /* Mobile Responsive */
+    @media (max-width: 480px) {
+      .container { padding: 12px; }
+      .hero h1 { font-size: 22px; }
+      .card { padding: 16px; }
+      .rank-item { flex-direction: column; text-align: center; gap: 12px; }
+      .user-stats { justify-content: center; }
+      .categories { grid-template-columns: 1fr; }
+      .period-tabs { justify-content: flex-start; }
+    }
+
+    .footer { padding:32px 0; color:#cfeede; font-size:12px; text-align:center; }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <div class="brand"><div class="logo">SG</div><div>SegreGreen</div></div>
+    <nav>
+      <a class="btn ghost" href="index.html">Home</a>
+      <a class="btn ghost" href="training.html">Training</a>
+      <a class="btn ghost" href="report.html">Report</a>
+    <a class="btn ghost" href="facilities.html">Maps</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>🏆 Community Leaderboard</h1>
+      <p>See how you stack up against other eco-warriors in your area. Earn Green Credits and climb the ranks!</p>
+    </section>
+
+    <div class="grid">
+      <!-- Period Selection -->
+      <section class="card">
+        <div class="period-tabs">
+          <button class="period-tab" data-period="daily">📅 Daily</button>
+          <button class="period-tab active" data-period="weekly">📊 Weekly</button>
+          <button class="period-tab" data-period="monthly">📈 Monthly</button>
+          <button class="period-tab" data-period="all-time">🏆 All Time</button>
+        </div>
+      </section>
+
+      <!-- My Rank -->
+      <section class="card my-rank-card">
+        <div class="section-title">🎯 Your Current Rank</div>
+        <div class="rank-item me">
+          <div class="rank-number rank-other">12</div>
+          <div class="user-info">
+            <div class="user-name">You (Sumanta Bhargab)</div>
+            <div class="user-location">📍 Pathsala, Assam</div>
+            <div class="user-stats">
+              <span>🗂️ 45 kg segregated</span>
+              <span>🌱 12 kg composted</span>
+              <span>📝 7 reports</span>
+            </div>
+            <div class="achievement-badges">
+              <span class="badge eco-warrior">Eco Warrior</span>
+              <span class="badge recycler">Recycler</span>
+            </div>
+          </div>
+          <div class="points">
+            <div class="points-value">1,240</div>
+            <div class="points-label">Green Credits</div>
+          </div>
+        </div>
+        <div style="text-align: center; margin-top: 12px;">
+          <a class="btn primary" href="rewards.html">🎁 Redeem Rewards</a>
+          <a class="btn" href="profile.html">👤 View Profile</a>
+        </div>
+      </section>
+
+      <!-- Top 10 Rankings -->
+      <section class="card">
+        <div class="section-title">🥇 Top Performers This Week</div>
+        
+        <!-- Rank 1 -->
+        <div class="rank-item top-3">
+          <div class="rank-number rank-1">1</div>
+          <div class="user-info">
+            <div class="user-name">Priya Sharma</div>
+            <div class="user-location">📍 Beltola, Guwahati</div>
+            <div class="user-stats">
+              <span>🗂️ 89 kg segregated</span>
+              <span>🌱 34 kg composted</span>
+              <span>📝 15 reports</span>
+            </div>
+            <div class="achievement-badges">
+              <span class="badge eco-warrior">Eco Champion</span>
+              <span class="badge recycler">Master Recycler</span>
+              <span class="badge composting">Compost Expert</span>
+            </div>
+          </div>
+          <div class="points">
+            <div class="points-value">3,450</div>
+            <div class="points-label">Green Credits</div>
+          </div>
+        </div>
+
+        <!-- Rank 2 -->
+        <div class="rank-item top-3">
+          <div class="rank-number rank-2">2</div>
+          <div class="user-info">
+            <div class="user-name">Arjun Das</div>
+            <div class="user-location">📍 Hatigaon, Guwahati</div>
+            <div class="user-stats">
+              <span>🗂️ 76 kg segregated</span>
+              <span>🌱 28 kg composted</span>
+              <span>📝 12 reports</span>
+            </div>
+            <div class="achievement-badges">
+              <span class="badge eco-warrior">Eco Warrior</span>
+              <span class="badge recycler">Recycler Pro</span>
+            </div>
+          </div>
+          <div class="points">
+            <div class="points-value">2,890</div>
+            <div class="points-label">Green Credits</div>
+          </div>
+        </div>
+
+        <!-- Rank 3 -->
+        <div class="rank-item top-3">
+          <div class="rank-number rank-3">3</div>
+          <div class="user-info">
+            <div class="user-name">Sneha Gogoi</div>
+            <div class="user-location">📍 Sixmile, Guwahati</div>
+            <div class="user-stats">
+              <span>🗂️ 65 kg segregated</span>
+              <span>🌱 25 kg composted</span>
+              <span>📝 11 reports</span>
+            </div>
+            <div class="achievement-badges">
+              <span class="badge eco-warrior">Eco Warrior</span>
+              <span class="badge composting">Compost Queen</span>
+            </div>
+          </div>
+          <div class="points">
+            <div class="points-value">2,650</div>
+            <div class="points-label">Green Credits</div>
+          </div>
+        </div>
+
+        <!-- Other ranks -->
+        <div class="rank-item">
+          <div class="rank-number rank-other">4</div>
+          <div class="user-info">
+            <div class="user-name">Vikram Singh</div>
+            <div class="user-location">📍 Jalukbari, Guwahati</div>
+            <div class="user-stats">
+              <span>🗂️ 52 kg segregated</span>
+              <span>🌱 18 kg composted</span>
+              <span>📝 9 reports</span>
+            </div>
+            <div class="achievement-badges">
+              <span class="badge eco-warrior">Eco Warrior</span>
+            </div>
+          </div>
+          <div class="points">
+            <div class="points-value">2,180</div>
+            <div class="points-label">Green Credits</div>
+          </div>
+        </div>
+
+        <div class="rank-item">
+          <div class="rank-number rank-other">5</div>
+          <div class="user-info">
+            <div class="user-name">Maya Kalita</div>
+            <div class="user-location">📍 Fancy Bazaar, Guwahati</div>
+            <div class="user-stats">
+              <span>🗂️ 48 kg segregated</span>
+              <span>🌱 16 kg composted</span>
+              <span>📝 8 reports</span>
+            </div>
+            <div class="achievement-badges">
+              <span class="badge recycler">Recycler</span>
+            </div>
+          </div>
+          <div class="points">
+            <div class="points-value">1,950</div>
+            <div class="points-label">Green Credits</div>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 16px;">
+          <button class="btn ghost" onclick="loadMore()">Load More Rankings</button>
+        </div>
+      </section>
+
+      <!-- Categories -->
+      <section class="card">
+        <div class="section-title">🏅 Category Leaders</div>
+        <div class="categories">
+          <div class="category-card">
+            <div class="category-icon">♻️</div>
+            <div class="category-title">Best Segregator</div>
+            <div class="category-desc">Priya Sharma<br>89 kg this week</div>
+          </div>
+          <div class="category-card">
+            <div class="category-icon">🌱</div>
+            <div class="category-title">Compost Master</div>
+            <div class="category-desc">Arjun Das<br>34 kg composted</div>
+          </div>
+          <div class="category-card">
+            <div class="category-icon">📝</div>
+            <div class="category-title">Top Reporter</div>
+            <div class="category-desc">Sneha Gogoi<br>15 issues reported</div>
+          </div>
+          <div class="category-card">
+            <div class="category-icon">⚡</div>
+            <div class="category-title">E-waste Hero</div>
+            <div class="category-desc">Vikram Singh<br>12 kg e-waste</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rewards Preview -->
+      <section class="card">
+        <div class="section-title">🎁 Available Rewards</div>
+        <div class="rewards-section">
+          <div class="reward-item">
+            <div class="reward-icon">🌱</div>
+            <div style="flex: 1;">
+              <div style="font-weight: 600;">Compost Kit</div>
+              <div style="font-size: 14px; color: #9ee6bf;">500 Green Credits</div>
+            </div>
+            <a class="btn" href="rewards.html">Redeem</a>
+          </div>
+          
+          <div class="reward-item">
+            <div class="reward-icon">🛍️</div>
+            <div style="flex: 1;">
+              <div style="font-weight: 600;">Eco Shopping Bag</div>
+              <div style="font-size: 14px; color: #9ee6bf;">200 Green Credits</div>
+            </div>
+            <a class="btn" href="rewards.html">Redeem</a>
+          </div>
+          
+          <div class="reward-item">
+            <div class="reward-icon">🏆</div>
+            <div style="flex: 1;">
+              <div style="font-weight: 600;">Certificate of Recognition</div>
+              <div style="font-size: 14px; color: #9ee6bf;">1000 Green Credits</div>
+            </div>
+            <a class="btn" href="rewards.html">Redeem</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Educational Content -->
+      <section class="card">
+        <div class="section-title">📚 Learn & Earn</div>
+        <p style="margin: 0 0 16px; color: #cfeede;">Watch these videos to earn bonus Green Credits!</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+          <a class="btn" href="https://youtu.be/2f1KTF9Vw1w" target="_blank">
+            📹 What are Green Credits?
+          </a>
+          <a class="btn" href="training.html">
+            🎓 Complete Training
+          </a>
+          <a class="btn" href="events.html">
+            🤝 Join Community Events
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer container">
+    <div>© 2025 SegreGreen • Clean & Green Technology</div>
+    <div style="margin-top:6px;">
+      <a href="index.html">Home</a> • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a>
+    </div>
+  </footer>
+
+  <script>
+    // Period tab switching
+    const periodTabs = document.querySelectorAll('.period-tab');
+    
+    periodTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        // Update active state
+        periodTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        
+        const period = tab.dataset.period;
+        updateLeaderboard(period);
+      });
+    });
+
+    function updateLeaderboard(period) {
+      // Simulate different rankings for different periods
+      const rankings = document.querySelectorAll('.rank-item');
+      
+      // Add loading effect
+      rankings.forEach(rank => {
+        rank.style.opacity = '0.5';
+      });
+      
+      setTimeout(() => {
+        // Simulate data update
+        const names = [
+          'Priya Sharma', 'Arjun Das', 'Sneha Gogoi', 'Vikram Singh', 'Maya Kalita',
+          'Ravi Kumar', 'Anita Bora', 'Suresh Nath', 'Deepika Roy', 'Amit Saikia'
+        ];
+        
+        rankings.forEach((rank, index) => {
+          if (index > 0 && index < 6) { // Skip "me" rank
+            const nameElement = rank.querySelector('.user-name');
+            const pointsElement = rank.querySelector('.points-value');
+            
+            // Shuffle names for different periods
+            if (period !== 'weekly') {
+              nameElement.textContent = names[Math.floor(Math.random() * names.length)];
+              pointsElement.textContent = Math.floor(Math.random() * 3000) + 1000;
+            }
+          }
+          rank.style.opacity = '1';
+        });
+      }, 1000);
+    }
+
+    function loadMore() {
+      const container = document.querySelector('.rank-item').parentNode;
+      const loadButton = event.target;
+      
+      loadButton.textContent = 'Loading...';
+      loadButton.disabled = true;
+      
+      setTimeout(() => {
+        // Add more rank items
+        for (let i = 6; i <= 10; i++) {
+          const rankItem = document.createElement('div');
+          rankItem.className = 'rank-item';
+          rankItem.innerHTML = `
+            <div class="rank-number rank-other">${i}</div>
+            <div class="user-info">
+              <div class="user-name">User ${i}</div>
+              <div class="user-location">📍 Guwahati, Assam</div>
+              <div class="user-stats">
+                <span>🗂️ ${Math.floor(Math.random() * 40) + 20} kg segregated</span>
+                <span>🌱 ${Math.floor(Math.random() * 15) + 5} kg composted</span>
+                <span>📝 ${Math.floor(Math.random() * 6) + 2} reports</span>
+              </div>
+              <div class="achievement-badges">
+                <span class="badge recycler">Recycler</span>
+              </div>
+            </div>
+            <div class="points">
+              <div class="points-value">${Math.floor(Math.random() * 1000) + 800}</div>
+              <div class="points-label">Green Credits</div>
+            </div>
+          `;
+          container.insertBefore(rankItem, loadButton.parentNode);
+        }
+        
+        loadButton.style.display = 'none';
+      }, 1500);
+    }
+
+    // Animate rank items on load
+    window.addEventListener('load', () => {
+      const rankItems = document.querySelectorAll('.rank-item');
+      rankItems.forEach((item, index) => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(20px)';
+        
+        setTimeout(() => {
+          item.style.transition = 'all 0.5s ease';
+          item.style.opacity = '1';
+          item.style.transform = 'translateY(0)';
+        }, index * 100);
+      });
+    });
+
+    // Real-time updates simulation
+    setInterval(() => {
+      const pointsElements = document.querySelectorAll('.points-value');
+      pointsElements.forEach(element => {
+        if (Math.random() > 0.97) { // Small chance of update
+          const currentPoints = parseInt(element.textContent);
+          const newPoints = currentPoints + Math.floor(Math.random() * 50) + 10;
+          element.textContent = newPoints;
+          
+          // Add flash effect
+          element.style.color = '#ffd700';
+          setTimeout(() => {
+            element.style.color = 'var(--accent)';
+          }, 1000);
+        }
+      });
+    }, 5000);
+
+    // Category rotation
+    let categoryIndex = 0;
+    const categories = [
+      { icon: '♻️', title: 'Best Segregator', leader: 'Priya Sharma', stat: '89 kg this week' },
+      { icon: '🌱', title: 'Compost Master', leader: 'Arjun Das', stat: '34 kg composted' },
+      { icon: '📝', title: 'Top Reporter', leader: 'Sneha Gogoi', stat: '15 issues reported' },
+      { icon: '⚡', title: 'E-waste Hero', leader: 'Vikram Singh', stat: '12 kg e-waste' },
+      { icon: '🏃', title: 'Most Active', leader: 'Maya Kalita', stat: '28 days streak' },
+      { icon: '🎯', title: 'Goal Crusher', leader: 'Ravi Kumar', stat: '150% of target' }
+    ];
+
+    setInterval(() => {
+      const categoryCards = document.querySelectorAll('.category-card');
+      categoryCards.forEach((card, index) => {
+        const newCategory = categories[(categoryIndex + index) % categories.length];
+        card.querySelector('.category-icon').textContent = newCategory.icon;
+        card.querySelector('.category-title').textContent = newCategory.title;
+        card.querySelector('.category-desc').innerHTML = `${newCategory.leader}<br>${newCategory.stat}`;
+      });
+      categoryIndex = (categoryIndex + 1) % categories.length;
+    }, 8000);
+  </script>
+</body>
+</html>
